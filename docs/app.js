@@ -307,22 +307,30 @@ all('[data-step]').forEach(btn => btn.onclick = () => {
   select($('.steps'),btn);
   const id = btn.dataset.step;
   diagram.dataset.figure = id;
-  $('img',diagram).src = 'figures/' + id + '.webp';
+  $('img',diagram).src = 'figures/preview/' + id + '.webp';
   $('img',diagram).alt = titles[id];
 });
 const frame = $('.figScroll');
+const figureImage = $('img',frame);
 function zoom(full) {
   frame.classList.toggle('full', full);
   $('.zoom').textContent = full ? 'Fit image' : 'Zoom in';
   frame.scrollLeft = frame.scrollTop = 0;
 }
-$('.zoom').onclick = $('img',frame).onclick = () => zoom(!frame.classList.contains('full'));
+$('.zoom').onclick = figureImage.onclick = () => zoom(!frame.classList.contains('full'));
 all('[data-figure]').forEach(btn => btn.onclick = () => {
   const id = btn.dataset.figure;
-  $('#figName').textContent = $('img',frame).alt = titles[id];
-  $('img',frame).src = 'figures/' + id + '.webp';
+  $('#figName').textContent = figureImage.alt = titles[id];
+  const preview = $('img',btn).src;
+  figureImage.src = preview;
   figureView.showModal();
   zoom(false);resumeVisible();
+  // Keep the preview visible until the matching lossless figure is ready.
+  const full = new Image();
+  full.onload = () => {
+    if (figureView.open && figureImage.src === preview) figureImage.src = full.src;
+  };
+  full.src = 'figures/' + id + '.webp?v=figures2';
 });
 
 // Matched, calibration-free settings from the main paper and appendix.

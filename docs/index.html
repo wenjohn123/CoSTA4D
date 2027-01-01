@@ -17,8 +17,8 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="media/hero.webp">
-  <link rel="stylesheet" href="style.css?v=mongolian">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=figures2">
+  <script src="app.js?v=figures2" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -192,8 +192,8 @@
    </div>
   </div>
   <div class="examples">
-   <button data-figure="capture"><img src="figures/capture.webp" loading="lazy" alt=""><span>Self-captured sequences<svg><use href="#expand"/></svg></span></button>
-   <button data-figure="dna"><img src="figures/dna.webp" loading="lazy" alt=""><span>DNA-Rendering details<svg><use href="#expand"/></svg></span></button>
+   <button data-figure="capture"><img src="figures/preview/capture.webp" width="1760" height="636" loading="lazy" alt=""><span>Self-captured sequences<svg><use href="#expand"/></svg></span></button>
+   <button data-figure="dna"><img src="figures/preview/dna.webp" width="1250" height="916" loading="lazy" alt=""><span>DNA-Rendering details<svg><use href="#expand"/></svg></span></button>
   </div>
  </section>
  <section id="method" class="section shell" aria-labelledby="method-heading">
@@ -205,7 +205,7 @@
     <button data-step="camera" aria-pressed="false"><span>02</span><strong>Camera refinement</strong><small>Weight observations by reliability and update a shared estimate of each fixed camera before projecting depth back into 3D.</small></button>
     <button data-step="propagation" aria-pressed="false"><span>03</span><strong>Gaussian propagation</strong><small>Use predicted motion to carry Gaussians forward. Keep matches supported by the new frame and replace unreliable ones.</small></button>
    </div>
-   <button class="diagram" data-figure="pipeline"><img loading="lazy" alt="CoSTA4D reconstruction pipeline" src="figures/pipeline.webp"><span><svg><use href="#expand"/></svg></span></button>
+   <button class="diagram" data-figure="pipeline"><img loading="lazy" alt="CoSTA4D reconstruction pipeline" src="figures/preview/pipeline.webp" width="1800" height="968"><span><svg><use href="#expand"/></svg></span></button>
   </div>
  </section>
  <section id="results" class="section shell" aria-labelledby="results-heading">
