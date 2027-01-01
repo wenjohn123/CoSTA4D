@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoSTA4D — Streaming 4D Human Reconstruction</title>
+  <meta name="description" content="CoSTA4D reconstructs people in motion from four uncalibrated video streams. Explore novel views, slow down the motion, and compare the results.">
+  <meta name="theme-color" content="#fcfbfa">
+  <link rel="canonical" href="https://wenjohn123.github.io/CoSTA4D/">
+  <meta property="og:title" content="CoSTA4D — Streaming 4D Human Reconstruction">
+  <meta property="og:description" content="Four fixed cameras, no supplied calibration. Explore dynamic 4D Gaussian reconstructions from new viewpoints.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wenjohn123.github.io/CoSTA4D/">
+  <meta property="og:image" content="https://wenjohn123.github.io/CoSTA4D/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="media/hero.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6C6 3.3 7.4 2.6 8.5 3.25L21 10.7c1 .6 1 2 0 2.6L8.5 20.75C7.4 21.4 6 20.7 6 19.4Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm8 0v5h5M9 12h6m-6 4h4"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.8-.26.8-.57v-2.28c-3.28.72-3.97-1.39-3.97-1.39-.54-1.37-1.31-1.74-1.31-1.74-1.07-.73.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.06 1.8 2.77 1.28 3.45.98.1-.77.41-1.28.75-1.58-2.62-.3-5.37-1.31-5.37-5.83 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.51.12-3.13 0 0 .99-.32 3.23 1.21a11.35 11.35 0 0 1 5.88 0c2.24-1.53 3.23-1.21 3.23-1.21.64 1.62.24 2.83.12 3.13.76.83 1.21 1.88 1.21 3.17 0 4.53-2.76 5.52-5.39 5.82.43.37.8 1.1.8 2.22v3.3c0 .31.21.68.81.57A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+ <symbol id="drag" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+<a href="#gallery" class="skip">Skip to videos</a>
+<header>
+ <div class="shell bar">
+  <a class="brand" href="#overview"><img src="mark.svg" width="39" height="36" alt="">CoSTA4D</a>
+  <nav id="menuLinks" aria-label="On this page">
+   <a href="#overview" aria-current="location">Overview</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#comparison">Comparison</a>
+   <a href="#method">Method</a>
+   <a href="#results">Results</a>
+  </nav>
+  <a class="repository" href="https://github.com/wenjohn123/CoSTA4D" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg><use href="#external"/></svg></a>
+  <button id="hamburger" aria-controls="menuLinks" aria-expanded="false" aria-label="Toggle site navigation"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="overview" aria-labelledby="projectName">
+  <div class="shell hero">
+   <div class="statement">
+    <div class="kicker"><i></i>Streaming 4D Human Reconstruction</div>
+    <h1 id="projectName">CoSTA<span>4D</span></h1>
+    <p class="title">Consistent Spatio-Temporal Aggregation<br class="desktop"> for Streaming 4D Human Reconstruction<br class="desktop"> from Uncalibrated Sparse-View Videos</p>
+    <div class="actions">
+      <a href="media/demo.mp4" class="button primary" data-watch="demo"><svg><use href="#play"/></svg>Watch demo <span>2:19</span></a>
+      <a href="CoSTA4D.pdf" class="button" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper<svg class="up"><use href="#external"/></svg></a>
+    </div>
+   </div>
+   <div class="showcase">
+    <div class="stage">
+     <svg class="trajectory" viewBox="0 0 810 520" aria-hidden="true">
+      <defs>
+       <linearGradient id="fade" x1="0" y1="0" x2="1" y2=".1">
+        <stop stop-color="#bb113d" stop-opacity=".44"/><stop offset=".42" stop-color="#c83557" stop-opacity=".13"/><stop offset="1" stop-color="#be0d3b" stop-opacity=".47"/>
+       </linearGradient>
+       <linearGradient id="trace" x1="0" y1=".5" x2="1" y2=".2">
+        <stop stop-color="#b50032" stop-opacity="0"/><stop offset=".2" stop-color="#b50032" stop-opacity=".48"/><stop offset=".63" stop-color="#b50032" stop-opacity=".12"/><stop offset="1" stop-color="#b50032" stop-opacity="0"/>
+       </linearGradient>
+      </defs>
+      <g stroke-width="1" fill="none">
+       <g transform="rotate(-13 405 278)" stroke="url(#fade)">
+        <ellipse cx="405" cy="278" rx="389" ry="147"/>
+        <ellipse cx="405" cy="278" rx="416" ry="161" stroke-dasharray="3 6" opacity=".65"/>
+        <circle cx="16" cy="278" r="4.1" fill="#c02148"/>
+        <circle cx="752" cy="211" r="4.4" fill="#c02148"/>
+        <circle cx="648" cy="393" r="3.4" fill="#c02148"/>
+       </g>
+       <ellipse cx="391" cy="278" rx="420" ry="154" stroke="url(#trace)" transform="rotate(15 391 278)" opacity=".58"/>
+      </g>
+     </svg>
+     <video id="heroVideo" aria-label="A red dress dance reconstructed at five time offsets" width="1620" height="1040" muted loop playsinline preload="metadata" poster="media/hero.webp" src="media/hero.mp4"></video>
+    </div>
+    <div class="controls heroControls" data-controls="heroVideo">
+     <button type="button" class="toggle" aria-label="Play motion sequence"><svg><use href="#play"/></svg></button>
+     <input class="scrub" type="range" min="0" max="22" value="0" step=".01" aria-label="Seek through motion sequence">
+     <span class="time"><output>00:00</output> / 00:22</span>
+     <button type="button" class="enlarge" aria-label="Expand motion sequence"><svg><use href="#expand"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="gallery" class="shell section" aria-labelledby="gallery-heading">
+  <div class="sectionHead">
+    <h2 id="gallery-heading">Video gallery</h2>
+    <div class="stepper"><span class="count">01–04 <span>/ 06</span></span>
+     <button class="circle back" aria-label="Previous videos"><svg><use href="#arrow"/></svg></button>
+     <button class="circle next" aria-label="Next videos"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="reels" aria-label="Reconstruction clips">
+    <a class="reel" data-watch="dance" href="media/dance.mp4">
+      <div class="thumb"><img src="media/dance.webp" alt="A dancer in a flowing white outfit"></div>
+      <strong>Mongolian dance</strong><span>Self-captured · Single rendered view</span>
+    </a>
+    <a class="reel" data-watch="orbit" href="media/orbit.mp4">
+      <div class="thumb"><img src="media/orbit.webp" alt="A moving person in an orange top"></div>
+      <strong>Moving viewpoint</strong><span>4D-DRESS · Orbit</span>
+    </a>
+    <a class="reel" data-watch="folk" href="media/folk.mp4">
+      <div class="thumb"><img src="media/folk.webp" alt="A performer in a patterned blue outfit"></div>
+      <strong>Costume in motion</strong><span>DNA-Rendering · Orbit</span>
+    </a>
+    <a class="reel" data-watch="silk" href="media/silk.mp4">
+      <div class="thumb"><img src="media/silk.webp" alt="A dancer spinning in a red dress"></div>
+      <strong>Red dress</strong><span>Self-captured · Free view</span>
+    </a>
+    <a class="reel" data-watch="fixed" href="media/fixed.mp4">
+      <div class="thumb wide"><img src="media/fixed.webp" alt="Eight performers from fixed viewing angles"></div>
+      <strong>Fixed viewpoints</strong><span>DNA-Rendering · Eight sequences</span>
+    </a>
+    <a class="reel" data-watch="rotating" href="media/rotating.mp4">
+      <div class="thumb wide"><img src="media/rotating.webp" alt="Eight performers from rotating viewing angles"></div>
+      <strong>Rotating viewpoints</strong><span>DNA-Rendering · Eight sequences</span>
+    </a>
+  </div>
+  <div class="inputPanel">
+   <div>
+    <h3>Four cameras, one performance</h3>
+    <p>Watch the four synchronized inputs alongside the reconstruction. When the inputs freeze, the virtual camera keeps moving around the dancer.</p>
+    <a href="media/demo.mp4#t=11" class="textLink" data-watch="demo" data-seek="11"><svg><use href="#play"/></svg>Play synchronized views</a>
+   </div>
+   <div class="inputs">
+    <figure><img src="media/input1.webp" loading="lazy" alt="Capture from camera one"><figcaption>CAM 01</figcaption></figure>
+    <figure><img src="media/input2.webp" loading="lazy" alt="Capture from camera two"><figcaption>CAM 02</figcaption></figure>
+    <figure><img src="media/input3.webp" loading="lazy" alt="Capture from camera three"><figcaption>CAM 03</figcaption></figure>
+    <figure><img src="media/input4.webp" loading="lazy" alt="Capture from camera four"><figcaption>CAM 04</figcaption></figure>
+   </div>
+  </div>
+ </section>
+ <section id="comparison" class="section shell" aria-labelledby="compare-heading">
+  <div class="sectionHead">
+   <h2 id="compare-heading">Visual comparison</h2>
+   <div class="switch" id="layout" role="group" aria-label="Comparison layout">
+    <button data-mode="grid" aria-pressed="true">Side by side</button><button data-mode="wipe" aria-pressed="false">Slider</button>
+   </div>
+  </div>
+  <p class="intro" id="compareHint">Follow the folds of the dress as the camera orbits. All three methods share a single timeline.</p>
+  <div class="compareBox">
+   <div class="gridLabels"><span>HiReFF</span><span>Forge4D</span><strong>CoSTA4D</strong></div>
+   <div class="wipeLabels" hidden><div id="baseline" class="switch" role="group" aria-label="Comparison method"><button aria-pressed="true" data-source="0">HiReFF</button><button aria-pressed="false" data-source="1">Forge4D</button></div><strong>CoSTA4D</strong></div>
+   <div class="compareMedia">
+    <video id="triptych" src="media/comparison.mp4" aria-label="HiReFF, Forge4D, and CoSTA4D renderings" poster="media/comparison.webp" muted playsinline loop preload="none" width="1908" height="736"></video>
+    <div class="wipe" hidden>
+     <canvas width="608" height="736" aria-label="Synchronized split view of two renderings"></canvas>
+     <div class="divider"><span><svg><use href="#drag"/></svg></span></div>
+     <input type="range" min="0" max="100" value="50" aria-label="Move comparison divider">
+    </div>
+   </div>
+   <div class="controls" data-controls="triptych">
+    <button class="toggle" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
+    <input class="scrub" type="range" min="0" max="23.7" value="0" step=".01" aria-label="Seek through comparison">
+    <span class="time"><output>00:00</output> / 00:24</span>
+    <button class="speed" aria-label="Toggle half-speed playback" aria-pressed="false">1×</button>
+   </div>
+  </div>
+  <div class="examples">
+   <button data-figure="capture"><img src="figures/capture.webp" loading="lazy" alt=""><span>Self-captured sequences<svg><use href="#expand"/></svg></span></button>
+   <button data-figure="dna"><img src="figures/dna.webp" loading="lazy" alt=""><span>DNA-Rendering details<svg><use href="#expand"/></svg></span></button>
+  </div>
+ </section>
+ <section id="method" class="section shell" aria-labelledby="method-heading">
+  <h2 id="method-heading">How CoSTA4D works</h2>
+  <p class="intro">A dancer changes pose from frame to frame. The cameras stay fixed. CoSTA4D uses recent frames to follow motion and the full history to refine the camera estimates, without looking ahead or optimizing each sequence.</p>
+  <div class="explain">
+   <div class="steps">
+    <button data-step="pipeline" aria-pressed="true"><span>01</span><strong>Temporal aggregation</strong><small>Combine the first frame with the three most recent past timestamps in each view to keep geometry aligned as the person moves.</small></button>
+    <button data-step="camera" aria-pressed="false"><span>02</span><strong>Camera refinement</strong><small>Weight observations by reliability and update a shared estimate of each fixed camera before projecting depth back into 3D.</small></button>
+    <button data-step="propagation" aria-pressed="false"><span>03</span><strong>Gaussian propagation</strong><small>Use predicted motion to carry Gaussians forward. Keep matches supported by the new frame and replace unreliable ones.</small></button>
+   </div>
+   <button class="diagram" data-figure="pipeline"><img loading="lazy" alt="CoSTA4D reconstruction pipeline" src="figures/pipeline.webp"><span><svg><use href="#expand"/></svg></span></button>
+  </div>
+ </section>
+ <section id="results" class="section shell" aria-labelledby="results-heading">
+  <h2 id="results-heading">Quantitative results</h2>
+  <p class="intro">Each method receives four synchronized views without camera parameters.</p>
+  <div class="switch" id="dataset" role="group" aria-label="Benchmark dataset">
+   <button aria-pressed="true">DNA-Rendering</button><button aria-pressed="false">Self-captured</button><button aria-pressed="false">ZJU-MoCap</button><button aria-pressed="false">4D-DRESS</button>
+  </div>
+  <div class="tableWrap" tabindex="0" role="region" aria-label="Benchmark metrics">
+   <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">tOF ↓</th><th scope="col">tLP × 100 ↓</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+  <p id="resultNote" aria-live="polite"></p>
+  <div class="efficiency">
+    <div><strong>22.43</strong> timestamps/s <small>RTX PRO 6000 Blackwell</small></div>
+    <div><strong>4.13</strong> timestamps/s <small>A100 80 GB</small></div>
+    <p>Full streaming throughput includes motion prediction, Gaussian propagation and one rendered view. Timings exclude preprocessing and data loading.</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="shell">
+  <a class="brand" href="#overview"><img src="mark.svg" width="36" height="33" alt="">CoSTA4D</a>
+  <a href="CoSTA4D.pdf" target="_blank" rel="noopener">Paper <svg><use href="#external"/></svg></a>
+  <a href="https://github.com/wenjohn123/CoSTA4D" target="_blank" rel="noopener">Code coming soon <svg><use href="#github"/></svg></a>
+  <a class="top" href="#overview" aria-label="Back to top"><svg><use href="#arrow"/></svg></a>
+ </div>
+</footer>
+<dialog id="player" aria-labelledby="clipName">
+ <div class="dialogHead"><h3 id="clipName"></h3><button aria-label="Close video" class="circle dismiss" autofocus><svg><use href="#close"/></svg></button></div>
+ <video controls playsinline preload="none" muted></video>
+ <div class="chapters" aria-label="Video chapters">
+  <button data-start="0">Overview</button><button data-start="11">Red dress</button><button data-start="38">Mongolian dance</button><button data-start="89.4">Fixed views</button><button data-start="100.7">Orbit views</button><button data-start="112">Comparison</button>
+ </div>
+ <div class="dialogBottom"><span></span><button class="speed" aria-label="Toggle half-speed playback" aria-pressed="false">1×</button><a download aria-label="Download MP4">Download MP4</a></div>
+</dialog>
+<dialog id="figureView" aria-labelledby="figName">
+ <div class="dialogHead"><h3 id="figName"></h3><button class="zoom">Zoom in</button><button aria-label="Close figure" class="circle dismiss" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="figScroll"><img alt=""></div>
+</dialog>
+</body>
+</html>
