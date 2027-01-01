@@ -2,6 +2,10 @@
 
 **Consistent Spatio-Temporal Aggregation for Streaming 4D Human Reconstruction from Uncalibrated Sparse-View Videos**
 
+Zhang Wen<sup>1</sup>, Hanzhang Tu<sup>1</sup>, Zhanfeng Liao<sup>1</sup>, Yunqi Gao<sup>2</sup>, Jiaqi Cao<sup>3</sup>, Chenghong Li<sup>1</sup>, Yebin Liu<sup>1</sup>
+
+<sup>1</sup> [Tsinghua University](https://www.tsinghua.edu.cn/en/) &nbsp; · &nbsp; <sup>2</sup> [Central China Normal University](https://english.ccnu.edu.cn/) &nbsp; · &nbsp; <sup>3</sup> [BOE](https://www.boe.com/)
+
 **Code coming soon.** This repository currently hosts the project page, paper and video results. The reconstruction implementation has not been released.
 
 [**Project page**](https://wenjohn123.github.io/CoSTA4D/) · [**Paper**](docs/CoSTA4D.pdf) · [**Full demo**](https://wenjohn123.github.io/CoSTA4D/media/demo.mp4) · [**Comparisons**](https://wenjohn123.github.io/CoSTA4D/#comparison)

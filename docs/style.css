@@ -33,13 +33,31 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;background:c
 #overview{isolation:isolate;overflow:hidden;position:relative;background:radial-gradient(ellipse 42% 68% at 73% 53%,#f9edef88,transparent),linear-gradient(110deg,#fdfcfc 28%,#faf8f8);border-bottom:1px solid var(--line)}
 #overview:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#b989931f .88px,transparent 1px);background-size:16px 16px;mask-image:radial-gradient(ellipse 43% 65% at 75% 49%,black,transparent);z-index:-1}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(515px,42vw,660px);padding:clamp(25px,2.5vw,47px) 0}
-.statement{position:relative;z-index:1;padding-bottom:10px}
+.statement{position:relative;z-index:1}
 .kicker{display:flex;align-items:center;gap:11px;color:var(--wine);font:600 clamp(10px,.85vw,13px)/1.3 var(--mono);text-transform:uppercase;letter-spacing:1.3px}
 .kicker i{height:2px;background:currentColor;width:31px}
-h1{font-size:clamp(88px,8.45vw,131px);margin:22px 0 25px -.055em;letter-spacing:-.057em;font-weight:750;line-height:.98}
+h1{font-size:clamp(88px,8.45vw,131px);margin:17px 0 19px -.055em;letter-spacing:-.057em;font-weight:750;line-height:.98}
 h1 span{color:var(--wine);letter-spacing:-.058em}
 .title{font-size:clamp(19px,1.63vw,25px);line-height:1.46;font-weight:450;color:#414047;letter-spacing:-.039em}
-.actions{display:flex;gap:13px;margin-top:35px}
+.credits{margin-top:22px}
+.authors{display:flex;flex-wrap:wrap;max-width:30em;list-style:none;padding:0;margin:0;gap:.46em 1.02em;font-size:clamp(14px,1.18vw,18px);line-height:1.33;font-weight:525;letter-spacing:-.023em}
+.authors li{white-space:nowrap;transition:color .18s}
+.credits sup{font-size:.65em;color:var(--wine);font-weight:650;line-height:0}
+.authors sup{margin-left:.13em}
+.affiliations{display:flex;align-items:center;gap:clamp(18px,2vw,32px);margin-top:19px}
+.affiliations a{display:flex;align-items:center;gap:.68em;position:relative;font-size:clamp(12px,.96vw,15px);font-weight:520;color:#48474e;line-height:1.23;letter-spacing:-.016em;text-align:left;padding-left:.82em}
+.affiliations sup{position:absolute;top:calc(50% - 1.48em);left:0;font-size:.77em}
+.affiliations .seal{width:3em;height:3em;flex:none;position:relative;overflow:hidden;mix-blend-mode:multiply;border-radius:50%}
+.seal img{position:absolute;height:auto;max-width:none}
+/* Keep the original university images and mask only their white margins. */
+#thu img{width:176%;left:-38.32%;top:-15.28%}
+#ccnu img{width:102.8%;left:-.36%;top:-3%}
+#boe img{width:3.72em;height:auto}
+.affiliations a:is(:hover,:focus-visible),
+.credits:has(#thu:is(:hover,:focus-visible)) [aria-describedby=thu],
+.credits:has(#ccnu:is(:hover,:focus-visible)) [aria-describedby=ccnu],
+.credits:has(#boe:is(:hover,:focus-visible)) [aria-describedby=boe]{color:var(--wine)}
+.actions{display:flex;gap:13px;margin-top:26px}
 .button{min-height:52px;border-radius:30px;border:1px solid #d4d1d2;background:#fff;padding:0 22px;font-weight:560;letter-spacing:-.3px;font-size:15px;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
 .button:hover{transform:translateY(-2px)}
 .button.primary{background:var(--wine);border-color:var(--wine);color:white;padding:0 24px 0 21px;box-shadow:0 4px 12px #95152c12}
@@ -187,6 +205,10 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
 .figScroll img{width:100%;max-height:calc(90dvh - 125px);object-fit:contain;cursor:zoom-in}
 .figScroll.full img{width:auto;max-width:none;max-height:none;cursor:zoom-out}
 @media(max-width:1100px){
+ .authors{gap:.42em .86em}
+ .affiliations{gap:18px}
+ .affiliations a{font-size:12px}
+ .credits{margin-top:19px}
  :root{--gap:15px}
  .shell{width:90%}
  .hero{min-height:490px}
@@ -200,6 +222,9 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
  .section{padding:55px 0}
 }
 @media(max-width:900px){
+ .authors{font-size:13px;column-gap:.86em}
+ .affiliations{gap:12px;margin-top:15px}
+ .affiliations a{font-size:11px;gap:.48em}
  :root{--bar:66px;--cols:3}
  nav{gap:19px}
  nav a{font-size:13px}
@@ -224,6 +249,11 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
  th,td{padding:14px}
  .heroControls{width:87%;gap:11px}
 }
+@media(min-width:761px) and (max-width:830px){
+ .button,.button.primary{padding-inline:12px}
+ .actions{gap:9px}
+ .heroControls{width:80%}
+}
 @media(max-width:760px){
  :root{--bar:62px;--gap:12px;--cols:2}
  .shell{width:89%}
@@ -233,10 +263,14 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
  nav.open{display:block}
  nav a{padding:14px 0;font-size:16px}
  nav a[aria-current]::after{display:none}
- .hero{display:flex;flex-direction:column;align-items:center;padding:47px 0 22px}
+ .hero{display:flex;flex-direction:column;align-items:center;padding:34px 0 22px}
  #overview{background:linear-gradient(180deg,#fefdfd,#faf7f8)}
  #overview:before{mask-image:radial-gradient(ellipse 65% 46% at 50% 75%,black,transparent)}
  .statement{text-align:center;padding:0}
+ .credits{margin-top:18px}
+ .authors{justify-content:center;max-width:29em;margin-inline:auto;font-size:clamp(13px,3.5vw,16px);gap:.45em .91em}
+ .affiliations{justify-content:center;gap:clamp(12px,4vw,25px);margin-top:15px}
+ .affiliations a{font-size:clamp(10px,2.94vw,14px)}
  .kicker{font-size:10px;letter-spacing:1px;justify-content:center;gap:9px}
  .kicker i{display:none}
  h1{font-size:clamp(62px,17.3vw,99px);margin:16px 0 17px -.05em}
@@ -310,6 +344,8 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
  .smallMetrics :is(th,td):last-child{font-weight:650!important;color:var(--wine)!important;background:#fcf2f4!important;padding-right:6px}
 }
 @media(max-width:380px){
+ .affiliations{gap:9px}
+ .authors{column-gap:.7em}
  .repository svg:last-child{display:none}
  .repository{padding:7px 9px}
  .bar .brand{font-size:19px}
@@ -322,6 +358,10 @@ dialog video{width:100%;max-height:63dvh;object-fit:contain;background:white}
  .count{display:none}
  .primary span{display:none}
  .reel strong{font-size:14px}
+}
+@media(max-width:343px){
+ .authors li:nth-child(4){margin-left:13%}
+ .authors li:nth-child(5){margin-right:13%}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
