@@ -228,6 +228,13 @@ const wipe = $('.wipe');
 const divider = $('input',wipe);
 const canvas = $('canvas',wipe);
 const ctx = canvas.getContext('2d',{alpha:false});
+// Horizontal foreground centers sampled at 5 Hz on the right panel.
+// Use the same offset and magnification for every method at a given time.
+const centers = [387,390,393,395,395,391,386,384,384,383,371,350,332,323,328,353,381,392,389,384,379,369,351,328,307,295,288,278,264,254,250,254,262,271,281,291,298,302,305,308,311,315,318,319,324,337,352,364,374,384,394,402,405,406,407,412,417,416,406,395,393,399,404,405,405,405,405,405,406,406,406,406,406,406,409,417,425,430,431,429,426,426,426,425,418,404,384,363,343,330,325,327,331,335,338,339,340,344,354,368,381,388,391,395,398,395,386,378,379,384,387,389,389,389,389,389,388,388,388];
+const details = all('.detail');
+const detailContexts = details.map(item => $('canvas',item).getContext('2d'));
+const showDetails = matchMedia('(min-width: 901px)');
+showDetails.addEventListener('change', () => paint());
 let baseline = 0, scheduled = false;
 const still = new Image();
 still.onload = paint;
@@ -238,8 +245,27 @@ function paint(){
   if (source === still && !still.naturalWidth) return;
   const x = Math.round(canvas.width * divider.valueAsNumber / 100);
   // Panel centers in the 1908px crop are 346, 954 and 1562px.
-  ctx.drawImage(source,1258,0,608,736,0,0,608,736);
-  if (x) ctx.drawImage(source,42 + 608*baseline,0,x,736,0,0,x,736);
+  const frameIndex = Math.min(centers.length - 1, (source === still ? 2.1 : comparison.currentTime) * 5);
+  const k = Math.floor(frameIndex);
+  const center = Math.round(centers[k] + (frameIndex - k) * ((centers[k+1] ?? centers[k]) - centers[k]));
+  const left = 42 + 608 * baseline;
+  function drawPanel(offset,start,end) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(start,0,end-start,736);
+    ctx.clip();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,608,736);
+    ctx.drawImage(source,offset+4,0,600,736,308-center,0,600,736);
+    ctx.restore();
+  }
+  drawPanel(left,0,x);
+  drawPanel(1258,x,608);
+  if (showDetails.matches) {
+    [left,1258].forEach((offset,i) => {
+      detailContexts[i].drawImage(source,offset+center-116,188,232,232,0,0,232,232);
+    });
+  }
 }
 function schedulePaint(){
   if (scheduled || wipe.hidden || comparison.paused) return;
@@ -254,6 +280,7 @@ divider.oninput = () => { wipe.style.setProperty('--pos',divider.value + '%'); p
 all('#baseline button').forEach(button => button.onclick = () => {
   select($('#baseline'),button);
   baseline = Number(button.dataset.source);
+  $('strong', details[0]).textContent = button.textContent;
   paint();
 });
 all('#layout button').forEach(button => button.onclick = () => {
@@ -261,6 +288,7 @@ all('#layout button').forEach(button => button.onclick = () => {
   select($('#layout'),button);
   $('.compareBox').classList.toggle('sliding',sliding);
   $('.gridLabels').hidden = sliding;
+  details.forEach(item => { item.hidden = !sliding; });
   $('.wipeLabels').hidden = wipe.hidden = !sliding;
   $('#compareHint').textContent = sliding
     ? 'Choose a baseline and drag the divider. The CoSTA4D rendering is on the right.'
@@ -324,7 +352,13 @@ function showDataset(index){
   select($('#dataset'),datasets[index]);
   const [note,...rows] = scores[index];
   $('#resultNote').textContent = note;
-  $('tbody').innerHTML = rows.map(row => {
+  const entries = rows.map(row => row.split(' '));
+  const labels = ['PSNR ↑','SSIM ↑','LPIPS ↓','tOF ↓','tLP × 100 ↓'];
+  $('.smallMetrics').innerHTML = '<thead><tr><th scope="col">Metric</th>' +
+    entries.map(row => '<th scope="col">' + row[0] + '</th>').join('') + '</tr></thead><tbody>' +
+    labels.map((label,i) => '<tr><th scope="row">' + label + '</th>' +
+      entries.map(row => '<td>' + row[i+1] + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  $('.tableWrap table:first-child tbody').innerHTML = rows.map(row => {
     const [name,...cells] = row.split(' ');
     return '<tr><th scope="row">' + name + '</th><td>' + cells.join('</td><td>') + '</td></tr>';
   }).join('');

@@ -103,7 +103,7 @@
   <div class="reels" aria-label="Reconstruction clips">
     <a class="reel" data-watch="dance" href="media/dance.mp4">
       <div class="thumb"><img src="media/dance.webp" alt="A dancer in a flowing white outfit"></div>
-      <strong>Mongolian dance</strong><span>Self-captured · Single rendered view</span>
+      <strong>Mongolian dance</strong><span>Self-captured · One rendered view</span>
     </a>
     <a class="reel" data-watch="orbit" href="media/orbit.mp4">
       <div class="thumb"><img src="media/orbit.webp" alt="A moving person in an orange top"></div>
@@ -153,11 +153,13 @@
    <div class="wipeLabels" hidden><div id="baseline" class="switch" role="group" aria-label="Comparison method"><button aria-pressed="true" data-source="0">HiReFF</button><button aria-pressed="false" data-source="1">Forge4D</button></div><strong>CoSTA4D</strong></div>
    <div class="compareMedia">
     <video id="triptych" src="media/comparison.mp4" aria-label="HiReFF, Forge4D, and CoSTA4D renderings" poster="media/comparison.webp" muted playsinline loop preload="none" width="1908" height="736"></video>
+    <figure class="detail" hidden><canvas width="232" height="232" aria-label="Detail from comparison method"></canvas><figcaption><strong>HiReFF</strong> · Detail</figcaption></figure>
     <div class="wipe" hidden>
      <canvas width="608" height="736" aria-label="Synchronized split view of two renderings"></canvas>
      <div class="divider"><span><svg><use href="#drag"/></svg></span></div>
      <input type="range" min="0" max="100" value="50" aria-label="Move comparison divider">
     </div>
+    <figure class="detail" hidden><canvas width="232" height="232" aria-label="CoSTA4D detail"></canvas><figcaption><strong>CoSTA4D</strong> · Detail</figcaption></figure>
    </div>
    <div class="controls" data-controls="triptych">
     <button class="toggle" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
@@ -194,6 +196,7 @@
     <thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">tOF ↓</th><th scope="col">tLP × 100 ↓</th></tr></thead>
     <tbody></tbody>
    </table>
+   <table class="smallMetrics" aria-label="Results by metric"></table>
   </div>
   <p id="resultNote" aria-live="polite"></p>
   <div class="efficiency">

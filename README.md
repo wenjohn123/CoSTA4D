@@ -21,10 +21,10 @@ The opening sequence layers five time offsets from the same reconstruction to il
 
 ## Preview the project page locally
 
-The site runs as static files from the `docs/` directory on the `main` branch. No build step is required.
+The site runs as static files from the `docs/` directory on the `main` branch. No build step is required. For chapter seeking, use a server that supports HTTP byte ranges.
 
 ```sh
-python3 -m http.server 8000 --directory docs
+npx serve docs -l 8000
 ```
 
 Open [localhost:8000](http://localhost:8000/). The site bundles [Inter](docs/fonts/OFL.txt) under the SIL Open Font License.
